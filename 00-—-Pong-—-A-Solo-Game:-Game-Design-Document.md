@@ -1,0 +1,188 @@
+# Pong — A Solo Game
+## Game Design Document (GDD)
+
+**Document Version:** 1.0  
+**Project Status:** Completed  
+**Document Type:** Retrospective Game Design Document  
+**Genre:** 2D Arcade / Sports  
+**Game Mode:** Single-player vs CPU  
+**Target Platform:** PC
+
+---
+
+# 1. Game Overview & High Concept
+
+## 1.1 High Concept
+
+**Pong — A Solo Game** is a minimalist, single-player arcade experience that recreates the classic Pong formula while emphasizing responsive gameplay, progressively increasing challenge, and rule-based CPU behavior.
+
+The project serves as an engineering-focused game development implementation, combining real-time physics, collision response, adaptive gameplay difficulty, state management, and audio feedback within a compact 2D arcade experience.
+
+## 1.2 Elevator Pitch
+
+A minimalist Pong experience where players challenge a CPU opponent through increasingly demanding rallies, combining classic arcade mechanics with carefully implemented physics, responsive controls, and configurable difficulty.
+
+## 1.3 Project Vision
+
+The vision is to preserve the simplicity and accessibility of classic Pong while using the project to explore practical gameplay engineering.
+
+Every system contributes to a focused arcade experience:
+
+- Predictable and responsive player controls.
+- Consistent ball movement and collision behavior.
+- A CPU opponent with distinct difficulty profiles.
+- Increasing gameplay intensity through ball-speed progression.
+- Clear visual and audio feedback.
+- Straightforward navigation and configurable settings.
+
+## 1.4 Genre & Game Format
+
+| Property | Specification |
+|---|---|
+| Primary Genre | 2D Arcade |
+| Secondary Genre | Sports |
+| Game Mode | Single-player |
+| Opponent | CPU-controlled paddle |
+| Session Structure | Score-based arcade matches |
+| Input Method | Keyboard |
+| Target Platform | PC |
+| Presentation | 2D monochrome |
+| Virtual Resolution | 800 × 600 |
+| Aspect Ratio | 4:3 |
+
+## 1.5 Target Audience
+
+The game is designed for:
+
+- Players who enjoy classic arcade experiences.
+- Casual players looking for short, accessible matches.
+- Players interested in score-based challenges.
+- Users who appreciate minimalist visual design and straightforward controls.
+
+## 1.6 Design Pillars
+
+### Pillar 1 — Responsive Gameplay
+
+Player input and paddle movement should feel direct and predictable. Gameplay must remain responsive across different frame rates.
+
+### Pillar 2 — Consistent Physics
+
+Ball movement, paddle collisions, wall rebounds, and speed progression should produce consistent and understandable results.
+
+### Pillar 3 — Progressive Challenge
+
+The CPU opponent and ball-speed progression should create increasing gameplay pressure while preserving the core simplicity of Pong.
+
+### Pillar 4 — Minimalist Presentation
+
+The interface, monochrome visuals, typography, and audio feedback should reinforce the classic arcade identity without distracting from gameplay.
+
+## 1.7 Game DNA & Design References
+
+The project takes inspiration from the classic arcade design principles established by **Pong**.
+
+| Reference | Design Principle |
+|---|---|
+| Original Pong | Simple paddle-and-ball gameplay, score-based competition, immediate player feedback |
+| Classic Arcade Games | Short sessions, clear objectives, increasing challenge, replayability |
+| Minimalist Game Design | Reduced visual complexity, readable interfaces, focus on core mechanics |
+
+These references establish the project's design direction. The implementation focuses on adapting the classic formula into a self-contained single-player experience.
+
+---
+
+# 2. Core Gameplay & Game Loop
+
+## 2.1 Core Gameplay
+
+The core gameplay is based on the classic Pong formula: the player controls a paddle to return a ball toward the CPU opponent while attempting to score points.
+
+The match takes place on a two-dimensional playfield. The player controls the left paddle, while the CPU controls the right paddle.
+
+The main gameplay objectives are:
+
+- Keep the ball in play by returning it with the paddle.
+- Direct the ball toward the opponent's side.
+- Score points when the opponent fails to return the ball.
+- Adapt to increasing ball speed during longer rallies.
+- Compete against the CPU at the selected difficulty level.
+
+## 2.2 Player Actions
+
+The player can perform the following actions during a match:
+
+| Action | Description |
+|---|---|
+| Move Up | Move the player's paddle upward. |
+| Move Down | Move the player's paddle downward. |
+| Serve | Launch the ball to begin or resume a rally. |
+| Pause | Open the pause menu during gameplay. |
+
+Player movement is restricted to the vertical boundaries of the playfield.
+
+## 2.3 Match Structure
+
+A match follows a simple score-based structure:
+
+1. The player enters the gameplay state.
+2. The player serves the ball.
+3. The player and CPU exchange paddle returns.
+4. The ball continues moving until one side fails to return it.
+5. The corresponding score is updated.
+6. The next rally begins.
+7. The match continues until the game reaches its game-over condition.
+
+## 2.3.1 Match End Condition
+
+The match ends when either the player or the CPU reaches **5 points**. The game then transitions to the Game Over state, displaying the match result.
+
+## 2.4 Rally Flow
+
+A rally is the continuous exchange of ball returns between the player and the CPU.
+
+During a rally:
+
+- The ball moves across the playfield.
+- The ball rebounds when it collides with the top or bottom boundaries.
+- Paddle collisions return the ball toward the opposite side.
+- Each paddle hit contributes to the rally's hit count.
+- Ball speed increases according to the hit-count progression.
+
+A rally ends when the ball passes the scoring boundary on either side of the playfield.
+
+## 2.5 Ball Speed Progression
+
+The game increases ball speed as a rally continues, creating progressively greater pressure on both sides.
+
+| Paddle Hits | Ball Speed |
+|---:|---:|
+| 0–2 | 220 px/s |
+| 3–5 | 280 px/s |
+| 6–8 | 350 px/s |
+| 9 or more | 420 px/s |
+
+The ball speed is capped at **440 px/s**.
+
+This progression rewards sustained rallies while making later exchanges more demanding.
+
+## 2.6 CPU Difficulty
+
+Before starting a match, the player selects one of three CPU difficulty levels.
+
+| Difficulty | CPU Movement Speed | Reaction Factor | Tracking Margin |
+|---|---:|---:|---:|
+| Easy | 240 | 0.30 | ±24 |
+| Normal | 320 | 0.18 | ±10 |
+| Hard | 400 | 0.12 | ±6 |
+
+The CPU uses rule-based movement to track the ball. Its behavior is designed to provide different levels of challenge without relying on complex predictive or learning-based systems.
+
+## 2.7 Game Loop Summary
+
+The gameplay loop can be summarized as:
+
+**Serve → Rally → Paddle Collision → Speed Progression → Point Scored → Next Rally**
+
+This loop repeats throughout the match, keeping the experience focused on timing, positioning, and consistent paddle control.
+
+---
