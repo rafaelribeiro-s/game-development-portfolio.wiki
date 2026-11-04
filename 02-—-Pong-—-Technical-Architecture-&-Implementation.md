@@ -94,10 +94,10 @@ The main external dependencies are:
 
 | Dependency | Version | Responsibility |
 |---|---:|---|
-| Rust | — | Main programming language. |
+| Rust | 1.99.1 | Main programming language. |
 | Macroquad | 0.4.16 | 2D game framework, input, window management, and rendering. |
 | Rodio | 0.21.1 | Audio playback. |
-| Cargo | — | Dependency management, building, and testing. |
+| Cargo | 1.99.1 | Dependency management, building, and testing. |
 
 The dependency configuration is maintained in `Cargo.toml`, while `Cargo.lock` records the resolved dependency versions.
 
