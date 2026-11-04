@@ -1050,8 +1050,8 @@ This page focuses on CPU tracking, movement behavior, difficulty configuration, 
 
 Other technical areas are documented separately:
 
-- **02 — Technical Architecture & Implementation:** Overall project structure, application flow, and system integration.
-- **03 — Physics & Collision Systems:** Ball movement, collision detection, rebound calculations, speed progression, and scoring boundaries.
-- **05 — Audio & Settings Systems:** Audio feedback, background music, and volume configuration.
+- [**02 — Technical Architecture & Implementation:**](https://github.com/rafaelribeiro-s/game-development-portfolio/wiki/02-%E2%80%94-Pong-%E2%80%94-Technical-Architecture-&-Implementation) Overall project structure, application flow, and system integration.
+- [**03 — Physics & Collision Systems:**](https://github.com/rafaelribeiro-s/game-development-portfolio/wiki/03-%E2%80%94-Pong-%E2%80%94-Physics-&-Collision-Systems) Ball movement, collision detection, rebound calculations, speed progression, and scoring boundaries.
+- [**05 — Audio & Settings Systems:**](https://github.com/rafaelribeiro-s/game-development-portfolio/wiki/05-%E2%80%94-Pong-%E2%80%94-Audio-&-Settings-Systems) Audio feedback, background music, and volume configuration.
 
 Together, these pages provide a more complete view of the game's implementation while keeping each technical subject independently documented.
