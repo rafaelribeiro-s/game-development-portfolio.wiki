@@ -988,6 +988,6 @@ This separation makes the audio system easier to maintain without coupling gamep
 
 ## 13. Related Technical Documentation
 
-- **02 — Game Architecture & State Management:** Application states, state transitions, and main loop coordination.
-- **03 — Physics & Collision System:** Ball movement, wall collisions, paddle collisions, and collision event generation.
-- **04 — CPU Opponent AI:** CPU behavior and gameplay update logic.
+- [**02 — Game Architecture & State Management:**](https://github.com/rafaelribeiro-s/game-development-portfolio/wiki/02-%E2%80%94-Pong-%E2%80%94-Technical-Architecture-&-Implementation) Application states, state transitions, and main loop coordination.
+- [**03 — Physics & Collision System:**](https://github.com/rafaelribeiro-s/game-development-portfolio/wiki/03-%E2%80%94-Pong-%E2%80%94-Physics-&-Collision-Systems) Ball movement, wall collisions, paddle collisions, and collision event generation.
+- [**04 — CPU Opponent AI:**](https://github.com/rafaelribeiro-s/game-development-portfolio/wiki/04-%E2%80%94-Pong-%E2%80%94-CPU-Opponent-AI) CPU behavior and gameplay update logic.
