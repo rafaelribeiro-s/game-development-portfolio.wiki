@@ -311,3 +311,129 @@ The player can then choose to resume the current match, retry, or return to the 
 **Paused Modal → Settings → Press Esc → Paused Modal**
 
 ---
+
+## 3.5 Game Over State
+
+The Game Over state is triggered when either the player or the CPU reaches **5 points**.
+
+The game displays a modal box with the match result and navigation options.
+
+### 3.5.1 Player Victory
+
+When the player reaches 5 points before the CPU, a modal box appears with the title:
+
+**You Win!**
+
+Below the title, the modal displays the final score in the following format:
+
+**Player Score × CPU Score**
+
+The modal provides two options in the following order:
+
+| Order | Option | Description |
+|---:|---|---|
+| 1 | Play Again | Starts a new match against the CPU, resetting both scores to zero. |
+| 2 | Main Menu | Returns the player to the Main Menu. |
+
+### Player Victory Flow
+
+**Gameplay → Player Reaches 5 Points → You Win! Modal**
+
+From the victory modal:
+
+- **Play Again → New Gameplay Session**
+- **Main Menu → Main Menu**
+
+---
+
+### 3.5.2 Player Defeat
+
+When the CPU reaches 5 points before the player, a modal box appears with the title:
+
+**You Lose!**
+
+Below the title, the modal displays the final score in the following format:
+
+**Player Score × CPU Score**
+
+The modal provides two options in the following order:
+
+| Order | Option | Description |
+|---:|---|---|
+| 1 | Play Again | Starts a new match against the CPU, resetting both scores to zero. |
+| 2 | Main Menu | Returns the player to the Main Menu. |
+
+### Player Defeat Flow
+
+**Gameplay → CPU Reaches 5 Points → You Lose! Modal**
+
+From the defeat modal:
+
+- **Play Again → New Gameplay Session**
+- **Main Menu → Main Menu**
+
+### 3.5.3 Game Over Summary
+
+The Game Over modal communicates the match result based on which side reaches 5 points first.
+
+| Match Result | Modal Title | Available Options |
+|---|---|---|
+| Player reaches 5 points | You Win! | Play Again, Main Menu |
+| CPU reaches 5 points | You Lose! | Play Again, Main Menu |
+
+Both outcomes display the final score and provide the same navigation options.
+
+---
+
+## 3.6 Settings Navigation
+
+The Settings screen can be accessed from two different locations: the Main Menu and the Pause Menu.
+
+It allows the player to configure the volume levels of background music and sound effects.
+
+### 3.6.1 Settings Access from Main Menu
+
+When the player selects **Settings** from the Main Menu, the game transitions to the Settings screen.
+
+Pressing **Esc** returns the player to the Main Menu.
+
+**Navigation Flow:**
+
+**Main Menu → Settings → Press Esc → Main Menu**
+
+### 3.6.2 Settings Access from Pause Menu
+
+When the player selects **Settings** from the Pause Menu, the game transitions to the Settings screen while the current match remains paused.
+
+Pressing **Esc** returns the player to the Pause Menu.
+
+**Navigation Flow:**
+
+**Gameplay → Pause Menu → Settings → Press Esc → Pause Menu**
+
+The current match remains paused until the player explicitly selects **Resume Game**.
+
+### 3.6.3 Settings Navigation Summary
+
+| Entry Point | Action | Return Destination |
+|---|---|---|
+| Main Menu | Select Settings | Main Menu |
+| Pause Menu | Select Settings | Pause Menu |
+
+The Settings screen preserves its navigation context, returning the player to the menu from which it was opened.
+
+---
+
+## 3.7 Credits Navigation
+
+The Credits screen is accessible through the **Credits** option in the Main Menu.
+
+It displays information about the project and its development.
+
+Pressing **Esc** while on the Credits screen returns the player to the Main Menu.
+
+### Credits Navigation Flow
+
+**Main Menu → Credits → Press Esc → Main Menu**
+
+---
