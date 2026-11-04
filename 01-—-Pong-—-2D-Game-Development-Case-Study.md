@@ -206,7 +206,7 @@ The architecture distinguishes between areas such as:
 
 **Result:** The project has a more organized structure, with clearer boundaries between gameplay logic and application-level behavior.
 
-The detailed module organization is documented in **02 — Technical Architecture & Implementation**.
+The detailed module organization is documented in [**02 — Technical Architecture & Implementation**](https://github.com/rafaelribeiro-s/game-development-portfolio/wiki/02-%E2%80%94-Pong-%E2%80%94-Technical-Architecture-&-Implementation).
 
 ## 3.4 Finite State Machine for Navigation
 
@@ -230,7 +230,7 @@ The project required an opponent capable of providing different levels of challe
 
 **Result:** Easy, Normal, and Hard profiles provide distinct challenge levels using the same underlying CPU movement system.
 
-The CPU behavior and its configuration are explored in greater detail in **04 — CPU Opponent AI**.
+The CPU behavior and its configuration are explored in greater detail in [**04 — CPU Opponent AI**](https://github.com/rafaelribeiro-s/game-development-portfolio/wiki/04-%E2%80%94-Pong-%E2%80%94-CPU-Opponent-AI).
 
 ## 3.6 Progressive Ball-Speed Scaling
 
