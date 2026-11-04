@@ -1,4 +1,6 @@
-# Physics & Collision Systems
+# Pong — A Solo Game
+
+## Physics & Collision Systems
 
 This page documents the physics and collision systems implemented in Pong, focusing on ball movement, wall and paddle interactions, rebound calculations, speed progression, scoring detection, and the integration of these systems into the gameplay loop.
 
