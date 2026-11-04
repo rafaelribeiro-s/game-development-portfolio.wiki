@@ -964,7 +964,7 @@ The CPU therefore combines reaction intervals, target variation, and limited mov
 
 This is a rule-based tracking system rather than a predictive or learning-based AI.
 
-More detail is available in **04 — CPU Opponent AI**.
+More detail is available in [**04 — CPU Opponent AI**](https://github.com/rafaelribeiro-s/game-development-portfolio/wiki/04-%E2%80%94-Pong-%E2%80%94-CPU-Opponent-AI).
 
 ---
 
@@ -1193,8 +1193,8 @@ This page focuses specifically on ball physics, paddle interaction, collision be
 
 Other technical areas are documented separately:
 
-- **02 — Technical Architecture & Implementation:** Overall project structure, application flow, and system integration.
-- **04 — CPU Opponent AI:** CPU tracking behavior, reaction intervals, and difficulty configuration.
-- **05 — Audio & Settings Systems:** Audio feedback, background music, and volume configuration.
+- [**02 — Technical Architecture & Implementation:**](https://github.com/rafaelribeiro-s/game-development-portfolio/wiki/02-%E2%80%94-Pong-%E2%80%94-Technical-Architecture-&-Implementation) Overall project structure, application flow, and system integration.
+- [**04 — CPU Opponent AI:**](https://github.com/rafaelribeiro-s/game-development-portfolio/wiki/04-%E2%80%94-Pong-%E2%80%94-CPU-Opponent-AI) CPU tracking behavior, reaction intervals, and difficulty configuration.
+- [**05 — Audio & Settings Systems:**](https://github.com/rafaelribeiro-s/game-development-portfolio/wiki/05-%E2%80%94-Pong-%E2%80%94-Audio-&-Settings-Systems) Audio feedback, background music, and volume configuration.
 
 Together, these pages provide a more complete view of the game's implementation while keeping each technical subject independently documented.
