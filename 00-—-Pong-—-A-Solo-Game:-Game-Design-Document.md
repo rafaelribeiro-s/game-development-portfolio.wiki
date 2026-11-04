@@ -1139,3 +1139,53 @@ The `Gameplay` struct uses `RoundState` to determine which update logic should e
 This enum is separate from the application-level `GameState`, which manages screen navigation.
 
 While `GameState` controls transitions between screens such as Main Menu, Gameplay, and Pause Menu, `RoundState` controls the internal progression of a match.
+
+---
+
+## 7.9 Score System
+
+The score system is responsible for tracking the points earned by the player and the CPU, as well as determining when the match has been completed.
+
+### Score Structure
+
+The system is implemented in `src/game/score.rs` through the `Score` struct.
+
+It stores two independent score values:
+
+- **Player Score:** Points earned by the player.
+- **CPU Score:** Points earned by the CPU opponent.
+
+Both values use the `u8` integer type and are initialized to zero through the `Default` implementation.
+
+### Winning Condition
+
+The match uses a fixed winning threshold defined by the `WINNING_SCORE` constant:
+
+| Constant | Value | Description |
+|---|---:|---|
+| `WINNING_SCORE` | 5 | Points required to win the match |
+
+A match ends when either the player or the CPU reaches five points.
+
+### Score Management API
+
+The `Score` implementation provides the following methods:
+
+| Method | Responsibility |
+|---|---|
+| `new()` | Creates a new score instance with both scores initialized to zero. |
+| `add_player_point()` | Increments the player's score by one. |
+| `add_cpu_point()` | Increments the CPU's score by one. |
+| `player_score()` | Returns the player's current score. |
+| `cpu_score()` | Returns the CPU's current score. |
+| `is_match_over()` | Checks whether either side has reached the winning score. |
+
+The score increment methods use `saturating_add(1)`, preventing integer overflow.
+
+### Match Completion
+
+The `is_match_over()` method returns `true` when either score is greater than or equal to `WINNING_SCORE`.
+
+The gameplay system uses this result after each scoring event to determine whether the match should continue or transition to the Game Over state.
+
+This keeps score tracking independent from the gameplay flow and centralizes the match's winning condition in a dedicated component.
