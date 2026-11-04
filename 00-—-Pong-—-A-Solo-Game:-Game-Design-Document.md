@@ -583,3 +583,559 @@ The input system follows these design principles:
 The current implementation is designed around keyboard input. Gamepad and controller support are not part of the current project scope.
 
 ---
+
+# 5. User Interface & Visual Design
+
+## 5.1 Visual Identity & Art Direction
+
+The game follows a minimalist monochromatic visual direction inspired by classic 1-bit pixel art and retro arcade aesthetics.
+
+Its visual identity prioritizes simplicity, contrast, readability, and a strong focus on gameplay elements.
+
+### Color Palette
+
+The game uses exclusively two colors:
+
+| Color | Usage |
+|---|---|
+| Black | Backgrounds and dark visual areas. |
+| White | Gameplay objects, text, interface elements, and visual highlights. |
+
+No grayscale tones or additional colors are used.
+
+### Art Direction Principles
+
+The visual direction follows four main principles:
+
+- **Monochromatic Design:** Strict use of black and white throughout the game.
+- **High Contrast:** Clear separation between gameplay objects and backgrounds.
+- **Minimalism:** Reduced visual complexity to keep attention on the match.
+- **Retro Inspiration:** Visual references to classic 1-bit arcade games.
+
+This approach creates a consistent visual identity across menus, gameplay, and interface elements.
+
+---
+
+## 5.2 Display Resolution & Screen Layout
+
+The game uses a fixed window configuration and a virtual rendering resolution to maintain a consistent visual presentation.
+
+### Display Specifications
+
+| Property | Configuration |
+|---|---|
+| Window Resolution | 800 × 600 pixels |
+| Virtual Resolution | 800 × 600 pixels |
+| Aspect Ratio | 4:3 |
+| Window Resizing | Disabled |
+| High-DPI Support | Disabled |
+| Window Title | Pong |
+
+### Virtual Rendering System
+
+The game renders its visual content to an intermediate render target using the configured virtual resolution.
+
+The rendered texture is then presented on the application window through a viewport calculation system.
+
+This approach separates the internal rendering resolution from the final frame presentation.
+
+### Aspect Ratio Preservation
+
+The rendering system calculates the viewport dimensions based on the relationship between the window aspect ratio and the virtual 4:3 aspect ratio.
+
+If the available presentation area has a different aspect ratio, the viewport is centered while preserving the original proportions.
+
+Any unused areas are filled with black, avoiding image distortion.
+
+### Texture Filtering
+
+The game uses **Nearest-Neighbor Filtering** (`FilterMode::Nearest`) for its render target and selected visual assets.
+
+This filtering method preserves sharp pixel edges and supports the project's retro-inspired visual identity.
+
+---
+
+### 5.3 Typography
+
+The game uses the **Press Start 2P** typeface throughout its interface, maintaining a consistent retro arcade visual identity.
+
+The font is used across all in-game text elements, including:
+
+- Main and pause menus.
+- Difficulty selection.
+- Player and CPU scores.
+- Gameplay messages and countdowns.
+- Game Over screens.
+- Credits and settings.
+- Modal windows and confirmation prompts.
+
+Its pixel-inspired design reinforces the classic arcade aesthetic and complements the game's monochromatic visual direction.
+
+---
+
+### 5.4 Layout & Interface Elements
+
+The game's interface follows a centered and minimalist layout, keeping visual elements organized within the 800×600 virtual resolution.
+
+The presentation uses a consistent monochromatic style, with black backgrounds, white interface elements, and pixel-inspired typography.
+
+**Screen Layouts**
+
+- **Splash Screen:** Displays the game logo, a paddle-and-ball illustration, and the "PRESS ENTER" prompt.
+- **Main Menu:** Presents the game title and the main navigation options: Play Game, Settings, Credits, and Exit.
+- **Difficulty Selection:** Displays the available CPU difficulty levels: Easy, Normal, and Hard.
+- **Gameplay:** The playfield is centered on the screen. It contains two paddles, the ball, a central dotted divider, the playfield boundaries, and the player and CPU scores at the top.
+- **Pause Menu:** Displays a centered modal overlay titled "Paused", with Resume Game, Retry, Settings, and Main Menu options.
+- **Game Over:** Displays a centered result modal indicating either "You Win!" or "You Lose!", the final score, and the available navigation options.
+- **Settings:** Displays two independent volume controls: Sound Effects and Background Music. Each option has a horizontal volume indicator and a percentage value. A selection marker identifies the currently selected option, and an "ESC - BACK" prompt indicates how to return.
+- **Credits:** Displays the game's title and development credits, followed by sections for the technology stack, tools, assets, credits, portfolio links, and a closing message.
+
+**Shared Settings Interface**
+
+The same Settings screen is used whether accessed from the Main Menu or from the Pause Menu during gameplay. Its appearance and controls remain consistent in both contexts. The previous screen determines where the player returns after pressing Esc.
+
+**Exit Behavior**
+
+The Exit option is available in the Main Menu. Selecting it closes the game application directly, without displaying an additional confirmation screen.
+
+**Interface Design Principles**
+
+- Centered composition and consistent spacing.
+- Clear separation between gameplay elements and menu overlays.
+- Minimal visual elements to keep attention on the match.
+- Consistent typography, borders, and monochromatic contrast across screens.
+- Reusable interface layouts across different navigation contexts.
+
+The screen flow illustrates the transitions between the main navigation, difficulty selection, gameplay, pause, settings, credits, and match completion states.
+
+---
+
+# 6. Sound Effects
+
+## 6.1 Sound Effects
+
+The game uses individual sound effects to provide audio feedback for important gameplay events.
+
+| Audio File | Trigger Event |
+|---|---|
+| `wall.ogg` | The ball collides with the upper or lower playfield boundaries. |
+| `paddle.ogg` | The ball collides with either the player or CPU paddle. |
+| `brick.ogg` | Either the player or CPU scores a point. |
+| `victory.ogg` | The player wins the match. |
+| `game_over.ogg` | The player loses the match. |
+
+These sound effects help communicate collisions, scoring events, and match outcomes to the player.
+
+---
+
+## 6.2 Background Music
+
+The game uses `music.ogg` as its background music track. It plays continuously in a loop during the following states:
+
+- Splash Screen
+- Main Menu
+- Difficulty Selection
+- Settings (when accessed from the Main Menu)
+- Credits
+
+**Music Playback Rules**
+
+- Background music starts during the initial presentation and continues across the supported menu screens.
+- Music playback stops when entering Gameplay.
+- Music remains stopped during the Pause Menu and Game Over screens.
+- When Settings is accessed from the Pause Menu, background music remains stopped.
+- The same music track is reused across all supported screens.
+
+These rules maintain a consistent audio atmosphere during navigation while keeping gameplay focused on sound effects and match feedback.
+
+---
+
+## 6.3 Audio Settings & Volume Control
+
+The game provides independent volume controls for Sound Effects and Background Music.
+
+**Volume Configuration**
+
+| Setting | Default | Minimum | Maximum | Adjustment Step |
+|---|---:|---:|---:|---:|
+| Sound Effects | 100% | 0% | 100% | 5% |
+| Background Music | 100% | 0% | 100% | 5% |
+
+**Volume Adjustment Behavior**
+
+- The player can select either Sound Effects or Background Music in the Settings screen.
+- Left Arrow decreases the selected volume by 5%.
+- Right Arrow increases the selected volume by 5%.
+- Volume changes are applied immediately during runtime.
+- No game restart is required to apply new volume levels.
+- Both audio categories can be configured independently.
+
+The Settings screen displays each volume level using a horizontal visual indicator and a percentage value, providing immediate feedback when adjustments are made.
+
+---
+
+# 7 — Technical Architecture & Code Structure
+
+## 7.1 Project Structure
+
+The project uses a modular Rust source structure, separating the application entry point from the individual game states.
+
+**Source Directory**
+
+```text
+src/
+├── main.rs
+└── states/
+    ├── mod.rs
+    ├── splash_screen.rs
+    ├── main_menu.rs
+    ├── difficulty_select.rs
+    ├── gameplay.rs
+    ├── pause_menu.rs
+    ├── game_over_menu.rs
+    ├── settings.rs
+    └── credits.rs
+```
+
+**Main Components**
+
+- **`main.rs`** — Application entry point, responsible for starting the game.
+- **`states/`** — Contains the modules that implement the game's different screens and states.
+- **`states/mod.rs`** — Declares and organizes the state modules.
+- **Individual state modules** — Separate the implementation of the Splash Screen, Main Menu, Difficulty Selection, Gameplay, Pause Menu, Game Over, Settings, and Credits.
+
+This organization keeps the different game screens separated into dedicated modules, making the source code easier to navigate and maintain.
+
+---
+
+## 7.2 Game State Architecture
+
+The game uses a finite state machine (FSM) to manage its screens and control navigation throughout the application.
+
+**GameState Enum**
+
+The `GameState` enum defines the nine possible application states:
+
+| State | Description |
+|---|---|
+| `SplashScreen` | Initial screen displayed when the game starts. |
+| `MainMenu` | Main navigation menu. |
+| `DifficultySelect` | CPU difficulty selection screen. |
+| `Options` | Audio settings screen. |
+| `Credits` | Development credits screen. |
+| `Gameplay` | Active match. |
+| `PauseMenu` | Pause menu displayed during a match. |
+| `GameOver` | Match result screen. |
+| `Quit` | Application termination state. |
+
+**StateManager**
+
+The `StateManager` is responsible for storing the current game state and controlling state transitions.
+
+Its implementation provides three main elements:
+
+- **Initialization (`new`)** — Creates the manager with `SplashScreen` as the initial state.
+- **Current State (`current`)** — Returns the currently active state.
+- **State Transition (`change`)** — Checks whether a requested transition is allowed before updating the current state.
+
+**Transition Validation**
+
+The `change` method uses Rust's `matches!` macro to compare the current state and requested destination against an explicit list of permitted transitions.
+
+If the transition is valid, the manager updates the current state and returns `true`. Otherwise, the current state remains unchanged and the method returns `false`.
+
+This approach prevents unsupported navigation paths and centralizes transition validation.
+
+**Update and Rendering Flow**
+
+The main application loop in `main.rs` uses two `match` expressions:
+
+1. **State Update:** Executes the update logic associated with the current state and processes user input and state transitions.
+2. **State Rendering:** Calls the drawing logic associated with the current state.
+
+This separation keeps state-specific behavior organized while allowing the main loop to coordinate the application.
+
+**Unit Testing**
+
+The state manager includes five unit tests:
+
+- Verifies that the application starts at `SplashScreen`.
+- Verifies that valid transitions are accepted.
+- Verifies that invalid transitions are rejected without changing the current state.
+- Verifies the Gameplay → PauseMenu → Gameplay transition sequence.
+- Verifies transitions involving Gameplay and GameOver, including returning to the Main Menu.
+
+These tests help ensure that the navigation system behaves consistently.
+
+---
+
+## 7.3 Main Game Loop & Execution Flow
+
+The application uses Macroquad's asynchronous main loop to coordinate game updates, state transitions, rendering, and frame presentation.
+
+**Application Initialization**
+
+Before entering the main loop, `main.rs` performs the following operations:
+
+1. Configures the application window.
+2. Creates the virtual render target and camera.
+3. Loads visual assets, textures, and fonts.
+4. Initializes the audio manager and starts background music.
+5. Creates the game state manager and initializes the screen components.
+6. Prepares gameplay-related resources, including the selected CPU difficulty configuration.
+
+**Main Game Loop**
+
+The main loop runs continuously until the application reaches the `Quit` state.
+
+Each iteration follows three main stages:
+
+1. **State Update:** A `match` expression checks the current `GameState` and executes the corresponding update logic.
+2. **Virtual Rendering:** The game switches to the virtual camera, clears the render target, and draws the current screen.
+3. **Frame Presentation:** The rendered texture is displayed in the application window, followed by `next_frame().await` to yield control to Macroquad before the next frame.
+
+**Rendering Pipeline**
+
+The graphics module provides three main functions:
+
+- **`create_render_target()`** — Creates a virtual render target using the configured 800×600 resolution and nearest-neighbor texture filtering.
+- **`calculate_viewport()`** — Calculates a centered viewport that preserves the original 4:3 aspect ratio within the available window dimensions.
+- **`present_frame()`** — Clears the window with a black background and draws the virtual render target texture inside the calculated viewport.
+
+**Resolution and Scaling**
+
+The game uses a fixed virtual resolution of 800×600 pixels. The viewport calculation preserves the 4:3 aspect ratio when presenting the rendered image at different window dimensions.
+
+Unused areas of the window remain black, preventing image distortion and maintaining consistent visual proportions.
+
+The nearest-neighbor filtering preserves the pixel-inspired appearance of the game's visual assets.
+
+---
+
+## 7.4 Gameplay Architecture
+
+The gameplay system is organized around the `Gameplay` struct, which coordinates the main components and manages the active match.
+
+**Gameplay Components**
+
+The `Gameplay` struct contains the following components:
+
+- **`Ball`** — Handles ball movement, collision detection, and point detection.
+- **`Paddle`** — Represents the player and CPU paddles, including their movement and positioning.
+- **`Score`** — Tracks the player and CPU scores.
+- **`RoundState`** — Controls the current phase of the round.
+- **`CpuDifficultyConfig`** — Provides the CPU movement speed, reaction time, and error margin.
+- **`AudioManager`** — Provides audio feedback for gameplay events.
+
+**Round State Management**
+
+The gameplay system uses three round states:
+
+| State | Behavior |
+|---|---|
+| `Playing` | Updates the player paddle, CPU paddle, and ball. |
+| `Countdown` | Runs a three-second countdown before automatically launching the ball. |
+| `MatchOver` | Stops gameplay updates after the match has ended. |
+
+**Update Flow**
+
+The `update()` method delegates execution according to the current `RoundState`.
+
+During active gameplay, the player paddle, CPU opponent, and ball are updated. Collision events trigger their corresponding sound effects, while scoring events are processed by the score management logic.
+
+**CPU Opponent**
+
+The CPU movement is controlled by `CpuDifficultyConfig`. Its behavior is updated when the ball is on the CPU side of the playfield and moving toward the CPU paddle.
+
+The reaction timer determines when the CPU recalculates its target position. A configurable error margin introduces variation into its targeting behavior.
+
+**Round and Match Management**
+
+When a point is scored, the system updates the corresponding score and checks whether either side has reached the match-winning score.
+
+If the match is not over, the ball and paddles are reset, the serving direction alternates, and a three-second countdown begins.
+
+When the match ends, the round state changes to `MatchOver`, and the appropriate victory or defeat sound is played.
+
+**Rendering**
+
+The `draw()` method coordinates the gameplay presentation:
+
+- Background rendering.
+- Player and CPU paddle rendering.
+- Ball rendering.
+- Score display.
+- Countdown display when applicable.
+
+This structure keeps match management, gameplay components, and presentation organized within a dedicated gameplay module.
+
+---
+
+## 7.5 Ball Physics & Collision System
+
+The ball system is implemented in `src/game/ball.rs` and is responsible for movement, collision detection, collision response, speed progression, and scoring detection.
+
+**Movement System**
+
+The ball uses a position vector and a velocity vector to calculate its movement based on the frame delta time provided by Macroquad.
+
+Its initial speed is 200 pixels per second, and its initial position is centered within the gameplay area.
+
+**Collision Detection**
+
+The system detects collisions with:
+
+- **Playfield boundaries:** The ball rebounds when reaching the upper or lower collision limits.
+- **Player paddle:** Detects overlap with the player's paddle.
+- **CPU paddle:** Detects overlap with the CPU paddle.
+
+Paddle collision checks are ignored when the ball is moving away from the corresponding paddle.
+
+**Substep Collision Handling**
+
+To reduce tunneling during fast movement, the ball's displacement is divided into smaller steps.
+
+Each substep is limited to a maximum movement distance of 2 pixels along either axis. Collision checks are performed after each movement step.
+
+This improves collision detection reliability, particularly as the ball speed increases.
+
+**Paddle Collision Response**
+
+The rebound angle depends on the vertical contact position relative to the paddle's center.
+
+Three contact regions determine the rebound angle:
+
+| Contact Region | Rebound Angle |
+|---|---:|
+| Center | 0° |
+| Intermediate | 30° |
+| Extreme | 55° |
+
+The horizontal direction is reversed after a paddle collision, while the vertical direction depends on whether the ball hits above or below the paddle center.
+
+After the collision, the ball is repositioned just outside the paddle to prevent immediate repeated overlap.
+
+**Progressive Ball Speed**
+
+The ball becomes faster as the number of paddle hits increases.
+
+| Paddle Hits | Target Speed |
+|---|---:|
+| 0–2 | 220 px/s |
+| 3–5 | 280 px/s |
+| 6–8 | 350 px/s |
+| 9+ | 420 px/s |
+
+The maximum configured speed is 440 pixels per second.
+
+Speed progression is applied after each paddle hit, while preserving the ball's current movement direction.
+
+**Scoring Detection**
+
+Scoring is detected when the ball's horizontal center moves beyond the gameplay area's left or right boundary, with an additional margin of 32 pixels.
+
+- Ball exits on the left: CPU scores.
+- Ball exits on the right: Player scores.
+
+The ball system returns the scoring result to the gameplay controller, which updates the score and manages the next round or match completion.
+
+---
+
+## 7.6 Paddle System
+
+The paddle system is implemented in `src/game/paddle.rs` and handles paddle positioning, player input, CPU movement, rendering, and collision boundaries.
+
+Both the player and CPU paddles use the same `Paddle` struct, while their movement is controlled through separate update methods.
+
+**Paddle Properties**
+
+- Width: 8 pixels.
+- Height: 48 pixels.
+- Player movement speed: 360 pixels per second.
+
+**Player Movement**
+
+The player controls the left paddle using the keyboard:
+
+- **Up Arrow:** Moves the paddle upward.
+- **Down Arrow:** Moves the paddle downward.
+
+Movement is calculated using the frame delta time, ensuring consistent movement speed across different frame rates.
+
+**CPU Movement**
+
+The CPU controls the right paddle through the `update_cpu()` method.
+
+The method receives a target vertical position, an indicator of whether the ball is approaching, and a movement speed.
+
+The paddle moves toward the target position while limiting its maximum displacement according to the configured speed and frame delta time.
+
+CPU movement speed is provided by the selected difficulty configuration.
+
+**Boundary Constraints**
+
+Both paddles use the same position-clamping logic to remain inside the vertical collision area.
+
+This prevents the paddles from moving beyond the upper and lower playfield boundaries.
+
+**Collision and Position Management**
+
+The `collision_rect()` method provides the paddle's rectangular collision area for the ball collision system.
+
+The `reset_position()` method restores a paddle to a specified position, allowing both paddles to return to their starting positions between rounds.
+
+**Rendering**
+
+The `draw()` method renders the paddle texture using its configured dimensions and position.
+
+---
+
+## 7.7 CPU Difficulty Configuration
+
+The CPU difficulty system is implemented in `src/game/difficulty.rs` through the `CpuDifficultyConfig` struct.
+
+It defines three independent parameters that control the CPU opponent's behavior:
+
+- **Speed:** Maximum paddle movement speed, measured in pixels per second.
+- **Reaction Time:** Time interval between target position recalculations, measured in seconds.
+- **Error Margin:** Maximum random vertical offset applied to the CPU's target position, measured in pixels.
+
+**Difficulty Presets**
+
+Three predefined difficulty configurations are available:
+
+| Parameter | Easy | Normal | Hard |
+|---|---:|---:|---:|
+| Movement Speed | 240 px/s | 320 px/s | 400 px/s |
+| Reaction Time | 0.30 s | 0.18 s | 0.12 s |
+| Error Margin | ±24 px | ±10 px | ±6 px |
+
+**Difficulty Selection**
+
+The selected difficulty configuration is passed to the `Gameplay` constructor when a new match starts.
+
+The gameplay controller uses these parameters to determine CPU movement speed, reaction timing, and targeting variation.
+
+This approach provides three distinct difficulty levels through configurable behavior rather than separate CPU implementations.
+
+---
+
+## 7.8 Round State Management
+
+The round state system is implemented in `src/game/round.rs` through the `RoundState` enum.
+
+It defines three possible phases within an active match:
+
+| State | Description |
+|---|---|
+| `Playing` | The ball and paddles are actively updated. |
+| `Countdown` | A three-second countdown runs before the next automatic serve. |
+| `MatchOver` | The match has ended, and gameplay updates are stopped. |
+
+**State Management**
+
+The `Gameplay` struct uses `RoundState` to determine which update logic should execute during each frame.
+
+This enum is separate from the application-level `GameState`, which manages screen navigation.
+
+While `GameState` controls transitions between screens such as Main Menu, Gameplay, and Pause Menu, `RoundState` controls the internal progression of a match.
