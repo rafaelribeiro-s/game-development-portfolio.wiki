@@ -437,3 +437,149 @@ Pressing **Esc** while on the Credits screen returns the player to the Main Menu
 **Main Menu → Credits → Press Esc → Main Menu**
 
 ---
+
+# 4. Controls & Input System
+
+## 4.1 Global Keyboard Controls
+
+The game uses keyboard input as its primary interaction method.
+
+The following keys provide consistent navigation across the game's menu screens:
+
+| Key | Action | Description |
+|---|---|---|
+| Up | Navigate Up | Moves the current menu selection upward. |
+| Down | Navigate Down | Moves the current menu selection downward. |
+| Enter | Confirm Selection | Confirms the currently selected menu option. |
+| Esc | Back / Cancel | Returns to the previous screen or closes the current modal, depending on the game state. |
+
+These controls are used consistently across the following screens:
+
+- Main Menu
+- Difficulty Selection
+- Pause Menu
+- Settings
+- Credits
+
+The Esc key also provides context-sensitive navigation, allowing the player to return to the appropriate previous screen.
+
+---
+
+## 4.2 Gameplay Controls
+
+During gameplay, the player uses the keyboard to control the paddle and interact with the match.
+
+### Player Controls
+
+| Key | Action | Description |
+|---|---|---|
+| Up | Move Paddle Up | Moves the player's paddle upward. |
+| Down | Move Paddle Down | Moves the player's paddle downward. |
+| Esc | Pause Game | Opens the Pause Menu and pauses the current match. |
+
+### Automatic Ball Serve
+
+The game uses an automatic ball serve system. The player does not need to press a key to serve the ball.
+
+The serve behavior follows two scenarios:
+
+**Initial Match Start**
+
+When a new match begins, the ball starts moving automatically.
+
+**After a Point Is Scored**
+
+After a point is scored:
+
+1. The game starts a 3-second countdown.
+2. The countdown runs while the next rally is prepared.
+3. When the countdown finishes, the ball is served automatically.
+
+This system keeps the match flow continuous without requiring additional player input to restart each rally.
+
+---
+
+## 4.3 Settings Controls
+
+The Settings screen provides two independent audio volume controls:
+
+1. Sound Effects
+2. Background Music
+
+Both volume settings are initialized to **100%** by default.
+
+### Volume Configuration
+
+| Property | Specification |
+|---|---|
+| Minimum Volume | 0% |
+| Maximum Volume | 100% |
+| Default Volume | 100% |
+| Adjustment Step | 5% |
+| Sound Effects | Independent volume control |
+| Background Music | Independent volume control |
+
+### Settings Keyboard Controls
+
+The player uses the keyboard to navigate and adjust the audio settings.
+
+| Key | Action | Description |
+|---|---|---|
+| Up | Navigate Up | Selects the previous settings option. |
+| Down | Navigate Down | Selects the next settings option. |
+| Left | Decrease Volume | Decreases the selected volume by 5%. |
+| Right | Increase Volume | Increases the selected volume by 5%. |
+| Esc | Back | Returns to the previous screen. |
+
+### Volume Adjustment Behavior
+
+The player first selects either **Sound Effects** or **Background Music** using the Up and Down keys.
+
+The Left and Right keys then adjust only the currently selected volume:
+
+- **Left:** Decreases the selected volume by 5%.
+- **Right:** Increases the selected volume by 5%.
+
+Volume adjustments are restricted to the range of 0% to 100%.
+
+Each audio setting operates independently, allowing the player to configure music and sound effects separately.
+
+---
+
+## 4.4 Input System Summary
+
+The game uses a keyboard-based input system to handle menu navigation, gameplay actions, and audio configuration.
+
+The following table summarizes all implemented keyboard controls.
+
+### Complete Keyboard Reference
+
+| Key | Context | Action |
+|---|---|---|
+| Up | Menus | Navigate to the previous option. |
+| Down | Menus | Navigate to the next option. |
+| Enter | Menus | Confirm the selected option. |
+| Esc | Menus | Return to the previous screen or close the current modal. |
+| Up | Gameplay | Move the player's paddle upward. |
+| Down | Gameplay | Move the player's paddle downward. |
+| Esc | Gameplay | Pause the current match and open the Pause Menu. |
+| Up | Settings | Select the previous setting. |
+| Down | Settings | Select the next setting. |
+| Left | Settings | Decrease the selected volume by 5%. |
+| Right | Settings | Increase the selected volume by 5%. |
+
+### Input System Characteristics
+
+The input system follows these design principles:
+
+- **Keyboard-Only Interaction:** All player interactions are performed through keyboard input.
+- **Context-Sensitive Controls:** The same key may perform different actions depending on the current game state.
+- **Consistent Menu Navigation:** Up, Down, and Enter provide consistent navigation and selection behavior.
+- **Independent Audio Configuration:** Left and Right adjust only the currently selected audio setting.
+- **Automatic Ball Serve:** The ball starts moving automatically at the beginning of a match and after the 3-second countdown following a scored point.
+
+### Input System Limitations
+
+The current implementation is designed around keyboard input. Gamepad and controller support are not part of the current project scope.
+
+---
