@@ -186,3 +186,128 @@ The gameplay loop can be summarized as:
 This loop repeats throughout the match, keeping the experience focused on timing, positioning, and consistent paddle control.
 
 ---
+
+# 3. Game States & Navigation Flow
+
+## 3.1 Initial Navigation
+
+When the game starts, it enters the Splash Screen state.
+
+The player must press **Enter** to continue to the Main Menu.
+
+### Initial Flow
+
+**Game Launch → Splash Screen → Press Enter → Main Menu**
+
+The Splash Screen serves as the initial presentation screen before the player accesses the main game menu.
+
+---
+
+## 3.2 Main Menu Navigation
+
+The Main Menu provides access to the game's primary navigation options.
+
+The menu contains four options in the following order:
+
+| Order | Menu Option | Description |
+|---:|---|---|
+| 1 | Play Game | Opens the difficulty selection screen before gameplay. |
+| 2 | Settings | Opens the settings screen to configure game audio. |
+| 3 | Credits | Opens the credits screen displaying project information. |
+| 4 | Exit | Closes the game. |
+
+### Menu Controls
+
+The player navigates through the menu using the keyboard:
+
+- **Up / Down:** Move the menu selection.
+- **Enter:** Confirm the selected option.
+- **Esc:** Cancel or return to the previous screen where applicable.
+
+### Main Menu Flow
+
+**Main Menu → Play Game → Difficulty Selection**
+
+**Main Menu → Settings → Settings Screen**
+
+**Main Menu → Credits → Credits Screen**
+
+**Main Menu → Exit → Game Exit**
+
+---
+## 3.3 Difficulty Selection
+
+After selecting **Play Game** from the Main Menu, the player enters the Difficulty Selection screen.
+
+The screen provides three CPU difficulty options in the following order:
+
+| Order | Difficulty | Description |
+|---:|---|---|
+| 1 | Easy | Lower CPU movement speed and a more forgiving reaction profile. |
+| 2 | Normal | Balanced CPU movement and reaction behavior. |
+| 3 | Hard | Higher CPU movement speed and a more demanding reaction profile. |
+
+### Difficulty Selection Controls
+
+The player navigates the available difficulty options using the keyboard:
+
+- **Up / Down:** Navigate between difficulty options.
+- **Enter:** Confirm the selected difficulty.
+- **Esc:** Return to the Main Menu.
+
+### Difficulty Selection Flow
+
+**Main Menu → Play Game → Difficulty Selection → Select Difficulty → Gameplay**
+
+The selected difficulty determines the CPU opponent's movement profile during the match.
+
+---
+
+## 3.4 Pause Menu & Gameplay Navigation
+
+During gameplay, pressing **Esc** opens a pause modal box titled **Paused**.
+
+When the pause modal appears, the game simulation is paused, preserving the current match state until the player selects an option.
+
+### Pause Menu Options
+
+The pause modal contains four options in the following order:
+
+| Order | Option | Description |
+|---:|---|---|
+| 1 | Resume Game | Closes the pause modal and resumes the match from the point where it was paused. |
+| 2 | Retry | Restarts the current match from the beginning, resetting both the player's and CPU's scores. |
+| 3 | Settings | Opens the Settings screen, allowing the player to adjust music and sound effects volume. |
+| 4 | Main Menu | Returns the player to the Main Menu. |
+
+### Pause Menu Controls
+
+- **Up / Down:** Navigate between pause menu options.
+- **Enter:** Confirm the selected option.
+- **Esc:** Close the pause modal and resume the match.
+
+### Pause Navigation Flow
+
+**Gameplay → Press Esc → Paused Modal**
+
+From the pause modal:
+
+- **Resume Game → Gameplay (resume current match)**
+- **Retry → Gameplay (new match, scores reset)**
+- **Settings → Settings Screen**
+- **Main Menu → Main Menu**
+
+
+### Returning from Settings During a Paused Match
+
+When the player opens Settings from the Pause Menu, the match remains paused.
+
+Pressing **Esc** while in the Settings screen returns the player to the Pause Menu.
+
+The player can then choose to resume the current match, retry, or return to the Main Menu.
+
+**Navigation Flow:**
+
+**Paused Modal → Settings → Press Esc → Paused Modal**
+
+---
